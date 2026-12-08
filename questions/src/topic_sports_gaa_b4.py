@@ -93,7 +93,6 @@ Q = [
 ('10-13',5,"Which Kilkenny forward was Hurler of the Year in 2014?","Richie Hogan","TJ Reid","Eoin Larkin","Michael Fennelly"),
 ('10-13',5,"Which county did Cork beat in the 2010 All-Ireland football final?","Down","Kerry","Dublin","Mayo"),
 ('10-13',5,"Which county did Kilkenny beat in the 2007 All-Ireland hurling final?","Limerick","Waterford","Cork","Wexford"),
-('10-13',5,"Which Cork GAA stadium was rebuilt and reopened in 2017?","Páirc Uí Chaoimh","Páirc Uí Rinn","Fitzgerald Stadium","Semple Stadium"),
 ('10-13',5,"Which county is called 'Port Láirge' in Irish?","Waterford","Wexford","Louth","Longford"),
 ('10-13',5,"Which county is called 'Luimneach' in Irish?","Limerick","Longford","Louth","Leitrim"),
 ('10-13',5,"Which county is called 'Tír Eoghain' in Irish?","Tyrone","Donegal","Derry","Fermanagh"),

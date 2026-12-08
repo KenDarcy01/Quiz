@@ -73,7 +73,6 @@ Q = [
 ('14-17',5,"What gift from Sirius does Harry only unwrap after Sirius dies?","A two-way mirror","A new broomstick","A pocket Sneakoscope","A photo album"),
 # adult
 ('adult',1,"What is the Order of the Phoenix?","A secret group that fights Voldemort","A Ministry department","A Quidditch team","A shop in Diagon Alley"),
-('adult',1,"What is the full address of the Order's headquarters?","12 Grimmauld Place","4 Privet Drive","93 Diagon Alley","7 Spinner's End"),
 ('adult',1,"Which Hogwarts house is Cho Chang in?","Ravenclaw","Hufflepuff","Gryffindor","Slytherin"),
 ('adult',1,"Which spell does Harry teach at the very first DA meeting?","The Disarming Charm, Expelliarmus","The Patronus Charm","The Stunning Spell","The Shield Charm"),
 ('adult',1,"What is Umbridge's job at the Ministry?","Senior Undersecretary to the Minister","Head of the Auror Office","Minister for Magic","Head of Magical Games and Sports"),

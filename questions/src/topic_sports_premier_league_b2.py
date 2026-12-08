@@ -55,7 +55,6 @@ Q = [
 # 10-13
 ('10-13',1,"How many league games does each team play in a Premier League season?","38","30","40","46"),
 ('10-13',1,"Which Chelsea forward was the Premier League's Young Player of the Season for 2023–24?","Cole Palmer","Bukayo Saka","Phil Foden","Rasmus Højlund"),
-('10-13',1,"Which club moved from Highbury to the Emirates Stadium in 2006?","Arsenal","Tottenham Hotspur","Chelsea","West Ham United"),
 ('10-13',1,"Which club moved from Upton Park to the London Stadium in 2016?","West Ham United","Tottenham Hotspur","Crystal Palace","Fulham"),
 ('10-13',1,"Which club moved from Maine Road to their current stadium in 2003?","Manchester City","Manchester United","Leicester City","Sunderland"),
 ('10-13',1,"Which club left Goodison Park for a new stadium at Bramley-Moore Dock in 2025?","Everton","Liverpool","Tranmere Rovers","Bolton Wanderers"),

@@ -42,7 +42,6 @@ Q=[
 ('6-9',4,"What is a layup?","A close shot after running to the basket","A long shot from far away","A pass behind your back","A jump ball"),
 ('6-9',4,"What is it called when a shot misses the rim, net and backboard completely?","An air ball","A brick","A swish","A block"),
 ('6-9',5,"Which NBA star is nicknamed 'Ant-Man'?","Anthony Edwards","Anthony Davis","Jayson Tatum","Ja Morant"),
-('6-9',5,"Which very tall NBA star is nicknamed 'Wemby'?","Victor Wembanyama","Rudy Gobert","Joel Embiid","Nikola Jokić"),
 ('6-9',5,"Which NBA star is nicknamed 'The Brow'?","Anthony Davis","Anthony Edwards","Kevin Durant","Kawhi Leonard"),
 ('6-9',5,"Which NBA star is nicknamed 'Dame'?","Damian Lillard","Devin Booker","Donovan Mitchell","DeMar DeRozan"),
 ('6-9',5,"Which NBA star is nicknamed 'Spida'?","Donovan Mitchell","Damian Lillard","Trae Young","Ja Morant"),

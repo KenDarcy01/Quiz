@@ -29,7 +29,6 @@ Q = [
 ('6-9',5,"What is it called when a player gets 10 or more points, rebounds and assists in one game?","A triple-double","A hat-trick","A grand slam","A full house"),
 # 10-13
 ('10-13',1,"How many points is a basket from inside the three-point line worth?","2","1","3","4"),
-('10-13',1,"Which Chicago Bulls star, often called the greatest of all time, wore number 23?","Michael Jordan","Scottie Pippen","Dennis Rodman","Toni Kukoč"),
 ('10-13',1,"Kobe Bryant played his whole NBA career for which team?","Los Angeles Lakers","Los Angeles Clippers","Boston Celtics","Chicago Bulls"),
 ('10-13',1,"Which NBA team plays at Madison Square Garden in New York?","The Knicks","The Nets","The Bulls","The Celtics"),
 ('10-13',1,"What is the shot called that a player takes from the line after being fouled?","A free throw","A penalty","A corner","A drop ball"),
@@ -58,7 +57,6 @@ Q = [
 ('14-17',1,"Which NBA team plays in Philadelphia?","The 76ers","The Eagles","The Phillies","The Flyers"),
 ('14-17',1,"What is 'the paint' on a basketball court?","The marked area under the basket","The halfway line","The team bench","The scoreboard"),
 ('14-17',1,"How many NBA titles did Michael Jordan win?","6","4","5","7"),
-('14-17',1,"Which player was famous for his 'skyhook' shot and was the NBA's top scorer until 2023?","Kareem Abdul-Jabbar","Hakeem Olajuwon","Shaquille O'Neal","Patrick Ewing"),
 ('14-17',2,"Which team did Shaquille O'Neal start his NBA career with in 1992?","Orlando Magic","Los Angeles Lakers","Miami Heat","Boston Celtics"),
 ('14-17',2,"In 2010 LeBron James announced 'The Decision' to join which team?","Miami Heat","Chicago Bulls","New York Knicks","Los Angeles Lakers"),
 ('14-17',2,"Which country does former Houston Rockets centre Yao Ming come from?","China","Japan","South Korea","Taiwan"),
@@ -99,7 +97,6 @@ Q = [
 ('adult',4,"In the 2016 Finals, LeBron's famous Game 7 chase-down block was on which player?","Andre Iguodala","Stephen Curry","Klay Thompson","Draymond Green"),
 ('adult',4,"In which season did the NBA first use the three-point line?","1979–80","1969–70","1985–86","1990–91"),
 ('adult',4,"Which Detroit Pistons guard was the 'Bad Boys' captain and 1990 Finals MVP?","Isiah Thomas","Joe Dumars","Bill Laimbeer","Dennis Rodman"),
-('adult',4,"Which player was nicknamed 'The Answer'?","Allen Iverson","Kevin Garnett","Vince Carter","Tracy McGrady"),
 ('adult',5,"Who was the NBA Finals MVP when the 'Bad Boys' Pistons won their first title in 1989?","Joe Dumars","Isiah Thomas","Bill Laimbeer","Adrian Dantley"),
 ('adult',5,"In 2007, who became the first European to be named NBA MVP?","Dirk Nowitzki","Pau Gasol","Tony Parker","Peja Stojaković"),
 ('adult',5,"Which Canadian guard won back-to-back NBA MVP awards in 2005 and 2006?","Steve Nash","Jamal Murray","Andrew Wiggins","Rick Fox"),

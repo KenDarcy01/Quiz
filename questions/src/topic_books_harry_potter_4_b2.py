@@ -68,7 +68,6 @@ Q = [
 # adult
 ('adult',1,"What is Hermione's campaign for house-elf rights called?","S.P.E.W.","D.A.","O.W.L.","N.E.W.T."),
 ('adult',1,"Which year at Hogwarts is Harry in during 'Goblet of Fire'?","Fourth","Third","Fifth","Sixth"),
-('adult',1,"What is the Weasleys' home called, where Harry stays before the World Cup?","The Burrow","Shell Cottage","Grimmauld Place","The Leaky Cauldron"),
 ('adult',1,"How do the Beauxbatons students arrive at Hogwarts?","In a huge carriage pulled by winged horses","On a ship from the lake","On the Hogwarts Express","On broomsticks"),
 ('adult',1,"How do the Durmstrang students arrive at Hogwarts?","In a ship that rises out of the lake","In a flying carriage","By Floo powder","On dragons"),
 ('adult',2,"Which Weasley brother, a dragon keeper, helps bring the dragons for the first task?","Charlie","Bill","Percy","Fred"),

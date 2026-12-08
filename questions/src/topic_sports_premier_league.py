@@ -5,7 +5,6 @@ Q = [
 ('6-9',1,"Which sport is played in the Premier League?","Football","Rugby","Cricket","Tennis"),
 ('6-9',1,"How many players does each football team have on the pitch?","11","5","9","15"),
 ('6-9',1,"Which football player is allowed to pick the ball up with their hands?","The goalkeeper","The captain","The striker","The defender"),
-('6-9',1,"What do you call it when the ball goes into the net?","A goal","A try","A point","A run"),
 ('6-9',1,"What colour card does the referee show to send a player off?","Red","Yellow","Green","Blue"),
 ('6-9',2,"Which club is nicknamed 'the Gunners'?","Arsenal","Liverpool","Chelsea","Everton"),
 ('6-9',2,"Which club plays its home games at Anfield?","Liverpool","Arsenal","Manchester City","Newcastle United"),

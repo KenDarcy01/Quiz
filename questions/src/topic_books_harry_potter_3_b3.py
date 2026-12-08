@@ -39,7 +39,6 @@ Q=[
  ('10-13', 4, "In her exam, what does Hermione's boggart turn into?", 'Professor McGonagall saying she has failed', 'A spider', 'A Dementor', 'A troll'),
  ('10-13', 5, 'In which classroom does Lupin teach Harry the Patronus Charm?', 'History of Magic', 'Potions', 'Divination', 'Transfiguration'),
  ('10-13', 5, "Who was to carry out Buckbeak's execution?", 'Walden Macnair', 'Lucius Malfoy', 'Cornelius Fudge', 'Argus Filch'),
- ('10-13', 5, "Which committee hears Buckbeak's case?", 'The Committee for the Disposal of Dangerous Creatures', 'The Wizengamot', 'The Hogwarts governors', 'The Order of the Phoenix'),
  ('10-13', 5, 'What does Draco call Buckbeak before he is attacked?', 'An ugly brute', 'A stupid bird', 'A big chicken', 'A flying horse'),
  ('10-13', 5, 'Where does Buckbeak go after he is set free?', 'Off with Sirius', 'To Romania', "Back to Hagrid's hut", 'To Azkaban'),
  ('10-13', 5, "What words are on Lupin's battered suitcase?", 'Professor R. J. Lupin', 'Remus the Brave', 'Hogwarts Staff', 'Moony'),

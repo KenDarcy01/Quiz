@@ -22,7 +22,6 @@ Q = [
 ("6-9",4,"Who stays in the hospital wing for weeks with fur and a tail?","Hermione","Ron","Neville","Ginny"),
 ("6-9",5,"Whose name is engraved on the sword Harry pulls out of the Sorting Hat?","Godric Gryffindor","Salazar Slytherin","Albus Dumbledore","Merlin"),
 ("6-9",5,"What job does Colin Creevey's dad do?","He is a milkman","He is a postman","He is a dentist","He is a bus driver"),
-("6-9",5,"Who is the Hogwarts caretaker who turns out to be a Squib?","Argus Filch","Hagrid","Peeves","Mr Ollivander"),
 ("6-9",2,"Which teacher catches Harry and Ron after they crash the flying car?","Professor Snape","Professor McGonagall","Argus Filch","Professor Sprout"),
 ("6-9",5,"What colour are Lockhart's robes at his book signing, to match his eyes?","Forget-me-not blue","Emerald green","Lilac","Gold"),
 ("6-9",3,"What does Harry keep hearing that nobody else can?","A voice in the walls","Music in the corridors","Owls hooting","A ticking clock"),

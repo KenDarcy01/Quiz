@@ -56,13 +56,11 @@ Q = [
 # 14-17
 ('14-17',1,"Which Irish province plays its home games at Thomond Park in Limerick?","Munster","Leinster","Connacht","Ulster"),
 ('14-17',1,"Which country lost the 2023 World Cup final by a single point?","New Zealand","England","France","Ireland"),
-('14-17',1,"Which Irish province plays its home games in Belfast?","Ulster","Munster","Leinster","Connacht"),
 ('14-17',1,"Which country joined in 2000, turning the Five Nations into the Six Nations?","Italy","Georgia","Spain","Argentina"),
 ('14-17',1,"Which position usually wears the number 15 shirt?","Full-back","Fly-half","Lock","Number eight"),
 ('14-17',2,"Which South African captain lifted the World Cup in both 2019 and 2023?","Siya Kolisi","Francois Pienaar","John Smit","Eben Etzebeth"),
 ('14-17',2,"Which country hosted the 2019 Rugby World Cup?","Japan","England","France","Australia"),
 ('14-17',2,"Which Englishman became Ireland's head coach after the 2019 World Cup?","Andy Farrell","Eddie Jones","Stuart Lancaster","Steve Borthwick"),
-('14-17',2,"Which country's rugby team is nicknamed the Pumas?","Argentina","Uruguay","Chile","Georgia"),
 ('14-17',2,"Where did the British & Irish Lions tour in 2025?","Australia","New Zealand","South Africa","Argentina"),
 ('14-17',3,"In the 1995 World Cup semi-final, Jonah Lomu famously ran over which England player?","Mike Catt","Will Carling","Rory Underwood","Rob Andrew"),
 ('14-17',3,"Which country beat South Africa in a huge shock at the 2015 World Cup?","Japan","Fiji","Samoa","Georgia"),

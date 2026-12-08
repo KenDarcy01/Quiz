@@ -2,7 +2,6 @@ TOPIC = 'Books & films / Harry Potter'
 # Batch 3: the whole series, author, films, spin-offs. (band, grade, question, answer, wrong1, wrong2, wrong3)
 Q = [
 ("6-9",1,"Which ball must the Seeker catch?","The Golden Snitch","The Quaffle","A Bludger","The Silver Sphere"),
-("6-9",2,"What is the name of the wizard bank in Diagon Alley?","Gringotts","Ollivanders","Flourish and Blotts","Honeydukes"),
 ("6-9",3,"How many points is catching the Golden Snitch worth?","150","10","50","100"),
 ("6-9",4,"Which creature does the spell 'Riddikulus' work against?","A boggart","A Dementor","A troll","A werewolf"),
 ("6-9",4,"What colour are Galleons?","Gold","Silver","Bronze","Copper"),
@@ -12,7 +11,6 @@ Q = [
 ("6-9",5,"Which spell makes water shoot from a wand?","Aguamenti","Incendio","Lumos","Accio"),
 ("6-9",5,"What is the name of Newt Scamander's little stick-like Bowtruckle?","Pickett","Twiggy","Sprout","Branch"),
 
-("10-13",1,"Which words cast the Killing Curse?","Avada Kedavra","Crucio","Imperio","Stupefy"),
 ("10-13",1,"What kind of shop does Jacob Kowalski dream of opening in 'Fantastic Beasts'?","A bakery","A pet shop","A sweet shop","A bookshop"),
 ("10-13",1,"What does Newt Scamander keep his magical creatures in?","A suitcase","A birdcage","A wicker basket","A top hat"),
 ("10-13",1,"Which gold-loving creature keeps escaping in 'Fantastic Beasts and Where to Find Them'?","A Niffler","A Bowtruckle","A Demiguise","An Occamy"),

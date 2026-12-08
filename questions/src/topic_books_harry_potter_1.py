@@ -62,7 +62,6 @@ Q = [
 ("10-13",1,"What is the surname of Harry's aunt, uncle and cousin?","Dursley","Weasley","Granger","Malfoy"),
 ("10-13",1,"What is the name of Ron's pet rat?","Scabbers","Trevor","Hedwig","Crookshanks"),
 ("10-13",1,"Which spell makes objects float in the air?","Wingardium Leviosa","Alohomora","Lumos","Accio"),
-("10-13",1,"Which Weasley brother works with dragons in Romania?","Charlie","Bill","Percy","Fred"),
 ("10-13",2,"Who teaches Potions when Harry starts at Hogwarts?","Severus Snape","Remus Lupin","Gilderoy Lockhart","Pomona Sprout"),
 ("10-13",2,"What is the name of the troublemaking poltergeist at Hogwarts?","Peeves","Dobby","Filch","Kreacher"),
 ("10-13",2,"What does the Philosopher's Stone make?","The Elixir of Life","Invisibility Cloaks","Unbreakable wands","Polyjuice Potion"),

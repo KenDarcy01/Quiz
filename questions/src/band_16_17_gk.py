@@ -1,12 +1,8 @@
 BAND = '16-17'
 # General knowledge top-up (replaces questions moved to Maths & numbers).
 Q = [
-('G',1,"What is the currency of the USA?","The dollar","The euro","The pound","The peso"),
-('G',1,"Which company owns Instagram and WhatsApp?","Meta","Google","Apple","Microsoft"),
-('G',1,"What is the name of the King of the United Kingdom?","Charles III","William V","George VII","Edward IX"),
 ('G',1,"What does 'AI' stand for in technology?","Artificial intelligence","Automatic internet","Advanced interface","Analogue information"),
 ('G',2,"What is the minimum voting age in UK general elections?","18","16","21","17"),
-('G',2,"What do the letters 'GPS' stand for?","Global Positioning System","General Power Supply","Global Phone Service","Ground Pointing Signal"),
 ('G',2,"What is the name for the money you borrow to buy a house?","A mortgage","A pension","A dividend","A tariff"),
 ('G',2,"What does 'FAQ' stand for?","Frequently asked questions","Fast answer queue","Final answer quiz","Formal application query"),
 ('G',2,"Which country is the car maker Volvo originally from?","Sweden","Germany","Norway","Japan"),
@@ -22,12 +18,8 @@ Q = [
 ('G',4,"What does 'GDP' measure?","The value of what a country produces","A country's population","Government debt","The price of petrol"),
 ('G',4,"Which organisation awards the Nobel Peace Prize?","The Norwegian Nobel Committee","The United Nations","The Swedish Academy","The Red Cross"),
 ('G',4,"What is the name of the Paris museum that houses the Mona Lisa?","The Louvre","The Musée d'Orsay","The Pompidou Centre","The Rodin Museum"),
-('G',4,"What is the name for a word formed from the initials of other words and spoken as a word, like 'NASA'?","An acronym","An abbreviation","An anagram","An eponym"),
-('G',5,"What is the name for a figure of speech that deliberately exaggerates, like 'I've told you a million times'?","Hyperbole","Irony","Oxymoron","Litotes"),
 ('G',5,"What does the Latin phrase 'veni, vidi, vici' mean?","I came, I saw, I conquered","Seize the day","Know yourself","Love conquers all"),
 ('G',5,"Which international organisation has its headquarters in Geneva and deals with world health?","The WHO","UNESCO","NATO","The IMF"),
-('G',5,"What is the name for a phrase that contradicts itself, like 'deafening silence'?","An oxymoron","A paradox","A simile","A pun"),
-('G',5,"What does a sommelier specialise in?","Wine","Cheese","Perfume","Bread"),
 ('G',5,"What is the name of the stock market index of the 100 largest UK companies?","The FTSE 100","The Dow Jones","The Nasdaq","The Nikkei"),
 ('G',5,"Which famous economist wrote 'The Wealth of Nations'?","Adam Smith","John Maynard Keynes","Karl Marx","David Ricardo"),
 ]

@@ -79,7 +79,6 @@ Q = [
 ("14-17",5,"According to the prophecy, how many times had the hero's parents defied Voldemort?","Three times","Once","Twice","Seven times"),
 ("14-17",5,"How is the verdict reached at Harry's hearing?","By a show of hands","By a coin toss","By Fudge alone","By a secret ballot"),
 
-("adult",1,"Which Ministry office sends Harry the letter saying he has been expelled?","The Improper Use of Magic Office","The Auror Office","The Misuse of Muggle Artefacts Office","The Department of Mysteries"),
 ("adult",1,"Who signs the letter telling Harry he is expelled from Hogwarts?","Mafalda Hopkirk","Dolores Umbridge","Cornelius Fudge","Amelia Bones"),
 ("adult",1,"How will the Dark Lord mark the chosen one, according to the prophecy?","As his equal","As his servant","As his heir","As his enemy"),
 ("adult",1,"What does 'T' stand for in the O.W.L. grades?","Troll","Terrible","Total failure","Tragic"),

@@ -106,7 +106,6 @@ Q = [
 ('14-17',1,"Which team drafted Tim Duncan first overall in 1997?","San Antonio Spurs","Boston Celtics","Vancouver Grizzlies","Philadelphia 76ers"),
 ('14-17',1,"What is 'boxing out'?","Using your body to keep an opponent away from a rebound","Fouling a player on purpose","Blocking a shot into the crowd","Passing behind your back"),
 ('14-17',1,"What is it called when a team has committed enough fouls in a quarter that every foul now gives free throws?","Being in the penalty","Being on the clock","Being in the paint","Being on the bubble"),
-('14-17',1,"Which Spurs centre, 'The Admiral', won the MVP award in 1995?","David Robinson","Tim Duncan","Hakeem Olajuwon","Patrick Ewing"),
 ('14-17',1,"Which team drafted Carmelo Anthony third overall in 2003?","Denver Nuggets","New York Knicks","Detroit Pistons","Toronto Raptors"),
 ('14-17',1,"Which college did Kevin Durant play for, for one season?","Texas","Kansas","Ohio State","Georgetown"),
 ('14-17',2,"Who was named Rookie of the Year for 2018–19?","Luka Dončić","Trae Young","Deandre Ayton","Jaren Jackson Jr."),

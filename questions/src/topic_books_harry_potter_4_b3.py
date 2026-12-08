@@ -83,6 +83,5 @@ Q = [
 ('adult',5,"Who shows Fudge the Dark Mark on his arm in the hospital wing?","Snape","Karkaroff","Lucius Malfoy","Moody"),
 ('adult',5,"What colour is the Dark Mark when it appears over the World Cup woods?","Green","Red","Silver","Black"),
 ('adult',5,"Who hears Hagrid tell Madame Maxime he is half-giant?","Rita Skeeter, hiding as a beetle","Draco Malfoy","Professor Snape","Peeves"),
-('adult',5,"What is Rita Skeeter's Animagus form?","A beetle","A spider","A fly","A butterfly"),
 ('adult',5,"How long does Hermione keep Rita Skeeter in a jar?","Until they reach London","A week","An hour","A whole year"),
 ]

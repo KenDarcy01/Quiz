@@ -23,5 +23,4 @@ Q = [
 ("14-17",3,"Who was the Hufflepuff champion in the Triwizard Tournament?","Cedric Diggory","Ernie Macmillan","Justin Finch-Fletchley","Zacharias Smith"),
 ("14-17",3,"What does 'Priori Incantatem' reveal?","The last spells a wand cast","Who owns a wand","Where a wand was made","How old a wand is"),
 ("14-17",4,"Which Unforgivable Curse lets you control another person?","The Imperius Curse","The Cruciatus Curse","The Killing Curse","The Jelly-Legs Jinx"),
-("14-17",5,"What wood is Voldemort's wand made from?","Yew","Holly","Elder","Oak"),
 ]

@@ -39,7 +39,6 @@ Q = [
 ('10-13',3,"Which Muggle boy's hair did Harry use for Polyjuice at the wedding?","A boy from Ottery St Catchpole","Dudley's","Dean Thomas's","Colin Creevey's"),
 ('10-13',4,"What does Kingsley's lynx say at the wedding?","The Ministry has fallen. Scrimgeour is dead. They are coming.","Run, Harry, run","Voldemort is here","Hide the bride"),
 ('10-13',4,"Which spell does Harry use that gives him away during the Seven Potters chase?","Expelliarmus","Stupefy","Avada Kedavra","Lumos"),
-('10-13',4,"Who flies with Harry on Sirius's motorbike?","Hagrid","Ron","Moody","Lupin"),
 ('10-13',4,"Who loses an ear during the escape from Privet Drive?","George","Fred","Ron","Bill"),
 ('10-13',5,"Which Hogwarts portrait hides the passage from the Hog's Head?","Ariana Dumbledore's","The Fat Lady's","Sir Cadogan's","Phineas Nigellus's"),
 ('10-13',5,"Where did the Grey Lady hide Ravenclaw's diadem?","In a hollow tree in Albania","In the Room of Requirement","In the lake","In her tomb"),
