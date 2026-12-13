@@ -7,7 +7,9 @@ const PLUGINS = (CAP && CAP.Plugins) || {};
 
 // Where the web app lives. Inside the app the page address is capacitor://localhost, so links
 // that other people open (watch links, sign-up and password emails) must point here instead.
-const WEB_URL = 'https://familyquiz.app/';
+const WEB_URL = 'https://familyquiz.app/play/';
+// The website around the app: landing page, privacy policy, terms, support.
+const SITE_URL = 'https://familyquiz.app/';
 
 const quietly = (fn) => { try { const p = fn(); if (p && p.catch) p.catch(() => {}); } catch { /* plugin missing */ } };
 

@@ -3,34 +3,180 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Family Quiz</title>
-  <meta name="description" content="A pass-the-phone family quiz with questions for every age.">
+  <script>
+    // The quiz itself lives at /play/. Send people there when this page was opened by:
+    // a home-screen icon added before the move (it starts here), or a sign-up / password email
+    // link that carries a login in the address.
+    (function () {
+      var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+      var login = /(access_token|refresh_token|error_description|type=(recovery|signup|invite|magiclink|email_change))/.test(location.hash) ||
+        /[?&](code|token_hash|error)=/.test(location.search);
+      if (standalone || login) location.replace('/play/' + location.search + location.hash);
+    })();
+  </script>
+  <title>Family Quiz: the quiz the whole family can win</title>
+  <meta name="description" content="A family quiz where every player gets questions for their own age, from 6 to grown-up. Pass one phone round the table or play on everyone's phone. No ads, no tracking.">
+  <link rel="canonical" href="https://familyquiz.app/">
   <meta name="theme-color" content="#EEE7FF">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Family Quiz">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@500;600;700;800&display=swap">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="/play/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/play/icons/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Family Quiz">
+  <meta property="og:title" content="Family Quiz: the quiz the whole family can win">
+  <meta property="og:description" content="Every player gets questions for their own age, so the 10-year-old can beat Dad fair and square.">
+  <meta property="og:url" content="https://familyquiz.app/">
+  <meta property="og:image" content="https://familyquiz.app/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/play/fonts/fonts.css">
+  <link rel="stylesheet" href="/site.css">
 </head>
 <body>
-  <main id="app" aria-live="polite"></main>
-  <script src="js/native.js"></script>
-  <script src="js/csv.js"></script>
-  <script src="js/questions.js"></script>
-  <script src="js/vendor/supabase.js"></script>
-  <script src="js/supabase.js"></script>
-  <script src="js/account.js"></script>
-  <script src="js/multiplayer.js"></script>
-  <script src="js/app.js"></script>
-  <script>
-    // The app stores ship their own copy of the files, so only the website uses the offline cache.
-    if ('serviceWorker' in navigator && !NATIVE) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
-    }
-  </script>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Family Quiz home"><img src="/play/icons/icon.svg" alt="" width="44" height="44">Family Quiz</a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="hide-sm" href="#how">How it works</a>
+      <a class="hide-sm" href="#features">Features</a>
+      <a class="hide-sm" href="/support.html">Help</a>
+      <a class="btn small" href="/play/">Play now</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="logo" role="img" aria-label="Family Quiz!">
+          <div class="letters" aria-hidden="true"><span>F</span><span>A</span><span>M</span><span>I</span><span>L</span><span>Y</span></div>
+          <div class="letters" aria-hidden="true"><span>Q</span><span>U</span><span>I</span><span>Z</span><span>!</span></div>
+        </div>
+        <h1>The quiz the whole family can actually win.</h1>
+        <p class="lede">Every player gets questions picked for their own age, from 6 to grown-up. So the 10-year-old can beat Dad fair and square, and nobody sits there stuck.</p>
+        <div class="cta-row">
+          <a class="btn" href="/play/">Play in your browser</a>
+        </div>
+        <div class="stores" aria-label="App stores">
+          <a class="store" aria-disabled="true" role="link" tabindex="-1">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 1.5c.1 1.2-.36 2.38-1.06 3.23-.75.88-1.94 1.56-3.1 1.47-.14-1.17.42-2.39 1.08-3.15.75-.86 2.04-1.5 3.08-1.55zM20.6 17.3c-.55 1.25-.82 1.8-1.53 2.9-.99 1.53-2.39 3.43-4.12 3.45-1.54.01-1.93-1-4.02-.99-2.08.01-2.52 1.01-4.06.99-1.73-.02-3.05-1.74-4.04-3.27-2.77-4.27-3.06-9.29-1.35-11.95 1.21-1.9 3.13-3 4.93-3 1.84 0 2.99 1 4.51 1 1.47 0 2.37-1 4.5-1 1.6 0 3.3.87 4.51 2.38-3.97 2.17-3.32 7.83.67 9.49z"/></svg>
+            <span><small>Download on the</small><strong>App Store <span class="soon">Soon</span></strong></span>
+          </a>
+          <a class="store" aria-disabled="true" role="link" tabindex="-1">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.8 13.4 11.6 3.6 21.4c-.36-.2-.6-.6-.6-1.1V2.9c0-.5.24-.9.6-1.1zm11.2 11.2 2.6 2.6-11.4 6.6 8.8-9.2zm0-2.8-8.8-9.2 11.4 6.6-2.6 2.6zm5.3 1.8c.6.4.6 1.2 0 1.6l-2.4 1.4-2.8-2.8 2.8-2.8 2.4 1.4z"/></svg>
+            <span><small>Get it on</small><strong>Google Play <span class="soon">Soon</span></strong></span>
+          </a>
+        </div>
+        <p class="small-print muted">The iPhone and Android apps are on their way. Until then the full quiz runs in your phone's browser.</p>
+      </div>
+      <div class="hero-phones" aria-hidden="true">
+        <div class="phone"><img src="/img/screen-question.jpg" alt="" width="390" height="844"></div>
+        <div class="phone"><img src="/img/screen-leaderboard.jpg" alt="" width="390" height="844"></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="how" class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">How it works</span>
+        <h2>Set up in a minute. Argue about the answers all night.</h2>
+      </div>
+      <ol class="steps">
+        <li><span class="num">1</span><h3>Add the players</h3><p class="muted">Type in names and pick each player's age. Everyone can choose their own topic and how hard they want it.</p></li>
+        <li><span class="num">2</span><h3>Take turns</h3><p class="muted">Pass one phone round the table, or everyone joins on their own phone with a short game code.</p></li>
+        <li><span class="num">3</span><h3>Crown a champion</h3><p class="muted">Two points for a straight answer, one if you needed the choices. The leaderboard settles it.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag" style="background:var(--cyan)">What's inside</span>
+        <h2>Over 13,000 questions, sorted by age and difficulty.</h2>
+        <p class="muted">Written in two-year age bands from 6 to adult, each with five levels of difficulty, so the questions grow with your kids.</p>
+      </div>
+      <div class="cards">
+        <div class="card"><span class="icon" style="background:var(--orange)" aria-hidden="true">🎯</span><h3>Questions for every age</h3><p class="muted">A 7-year-old and a grandparent play the same game, each with questions that suit them.</p></div>
+        <div class="card"><span class="icon" style="background:var(--cyan)" aria-hidden="true">📚</span><h3>Pick your topic</h3><p class="muted">Sports, Harry Potter, history, science and nature, geography, maths, films and music, or a mix of everything.</p></div>
+        <div class="card"><span class="icon" style="background:var(--lime)" aria-hidden="true">📱</span><h3>One phone or everyone's</h3><p class="muted">Pass-the-phone with no sign-in, or a game across everyone's phones. Kids join with a code, no account needed.</p></div>
+        <div class="card"><span class="icon" style="background:var(--pink)" aria-hidden="true">🔥</span><h3>Streaks and challenges</h3><p class="muted">Streak bonuses, one-on-one challenge cards and a lightning round where everyone races at once.</p></div>
+        <div class="card"><span class="icon" style="background:var(--orange)" aria-hidden="true">🏳️</span><h3>Flags and hum-it rounds</h3><p class="muted">Guess the flag as it comes into focus, or hum a song while everyone else shouts out the title.</p></div>
+        <div class="card"><span class="icon" style="background:var(--cyan)" aria-hidden="true">📺</span><h3>Watch along</h3><p class="muted">Share a watch link so anyone can follow the scores live on a laptop or the telly.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="screens-h">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag" style="background:var(--pink)">A look inside</span>
+        <h2 id="screens-h">Big buttons, bold colours, no clutter.</h2>
+      </div>
+      <div class="screens">
+        <figure><div class="phone"><img src="/img/screen-home.jpg" alt="The home screen: choose one phone, everyone on their own phone, or join a game" width="390" height="844" loading="lazy"></div><figcaption>Choose how to play</figcaption></figure>
+        <figure><div class="phone"><img src="/img/screen-question.jpg" alt="A question with four answer choices" width="390" height="844" loading="lazy"></div><figcaption>Answer, or ask for choices</figcaption></figure>
+        <figure><div class="phone"><img src="/img/screen-leaderboard.jpg" alt="The leaderboard after a round" width="390" height="844" loading="lazy"></div><figcaption>See who's on top</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="safe-h">
+    <div class="wrap split">
+      <div class="section-head" style="margin:0">
+        <span class="tag">Made for families</span>
+        <h2 id="safe-h">Safe for kids. Calm for parents.</h2>
+        <p class="muted">We built Family Quiz for our own family first, so it has none of the stuff we didn't want our kids to see.</p>
+      </div>
+      <ul class="ticks">
+        <li><span><strong>No ads,</strong> ever.</span></li>
+        <li><span><strong>No tracking</strong> and no analytics. We don't sell or share data.</span></li>
+        <li><span><strong>Kids never need an email.</strong> A parent adds them as a profile with a first name and an age band.</span></li>
+        <li><span><strong>No chat with strangers.</strong> Only people with your game code can join your game.</span></li>
+        <li><span><strong>Delete everything</strong> from inside the app at any time. <a href="/delete-account.html">Here's how</a>.</span></li>
+        <li><span><strong>Works offline,</strong> so a quiz in the car or on holiday still works without signal.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag" style="background:var(--orange)">Questions</span>
+        <h2 id="faq-h">Good questions</h2>
+      </div>
+      <div class="faq">
+        <details><summary>What ages is it for?</summary><p>Anyone from about 6 years old up. Each player picks an age band (6-7, 8-9 and so on up to adult) and gets questions written for that age.</p></details>
+        <details><summary>Do we need an account?</summary><p>No. "One phone" plays a full quiz with no sign-in at all. To run a game on everyone's phones, the person setting it up makes a free account; everyone else just joins with the code.</p></details>
+        <details><summary>Is there someone who has to read out the questions?</summary><p>No. Everyone plays, including whoever set up the game. Nobody has to sit out as the quiz master.</p></details>
+        <details><summary>When are the apps coming?</summary><p>The iPhone and Android apps are being prepared for the App Store and Google Play now. You can play the full quiz in your browser today at <a href="/play/">familyquiz.app/play</a>, and add it to your home screen.</p></details>
+        <details><summary>I've got a game code. Where do I type it?</summary><p>Open the quiz and tap <strong>Join a game</strong>, then type the code.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Quiz night starts here.</h2>
+      <p class="muted">Play in your browser right now. No download, no sign-in.</p>
+      <a class="btn" href="/play/">Start a quiz</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="/play/">Play</a>
+      <a href="/support.html">Help and support</a>
+      <a href="/privacy.html">Privacy policy</a>
+      <a href="/terms.html">Terms of use</a>
+      <a href="/delete-account.html">Delete your account</a>
+    </nav>
+    <p>© 2026 Family Quiz. Made in a family kitchen, for family kitchens.</p>
+  </div>
+</footer>
 </body>
 </html>

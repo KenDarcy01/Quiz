@@ -64,7 +64,7 @@ if problems:
     print('\n'.join(problems))
     sys.exit(1)
 
-with open(HERE / 'questions.csv', 'w', encoding='utf-8', newline='') as f:
+with open(HERE.parent / 'play' / 'questions' / 'questions.csv', 'w', encoding='utf-8', newline='') as f:
     w = csv.writer(f, lineterminator='\n')
     w.writerow(HEADER)
     w.writerows(rows)
@@ -80,7 +80,7 @@ tier_of = {code: g for g, codes in flags.TIERS.items() for code in codes.split()
 name_of = {code: flags.NAMES.get(code, countries[code]['name']) for code in tier_of}
 rng = random.Random(7)  # the same wrong choices on every build
 for n, (code, grade) in enumerate(tier_of.items()):
-    if not (HERE.parent / 'media' / 'flags' / f'{code}.svg').exists():
+    if not (HERE.parent / 'play' / 'media' / 'flags' / f'{code}.svg').exists():
         problems.append(f'missing flag image: {code}')
     near = [c for c in tier_of if c != code and countries[c]['continent'] == countries[code]['continent']
             and abs(tier_of[c] - grade) <= 1]

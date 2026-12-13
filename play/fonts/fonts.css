@@ -1,0 +1,10 @@
+/* Lilita One and Rubik (SIL Open Font License, see the OFL files here), served from this site
+   instead of Google Fonts, so no visitor details go to a third party and the app works offline. Latin subset. */
+@font-face {
+  font-family: 'Lilita One'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(lilita-one.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Rubik'; font-style: normal; font-weight: 300 900; font-display: swap;
+  src: url(rubik.woff2) format('woff2');
+}

@@ -65,7 +65,7 @@ Both app stores require in-app account deletion. The app calls the `delete-accou
 
 ## Watching without playing
 
-Anyone with a game's watch link can follow it live in a browser, without the app or a login. The link uses the game's `watch_key`, which is separate from the join code, so it can't be used to join as a player. `watch_game(watch_key)` returns the scoreboard, the question on screen (the answer only after the host reveals it) and recent events like streaks and steals. The watch page ([`watch.html`](../watch.html)) checks it every two seconds. The host can switch watching off with `settings.watchers = false`.
+Anyone with a game's watch link can follow it live in a browser, without the app or a login. The link uses the game's `watch_key`, which is separate from the join code, so it can't be used to join as a player. `watch_game(watch_key)` returns the scoreboard, the question on screen (the answer only after the host reveals it) and recent events like streaks and steals. The watch page ([`play/watch.html`](../play/watch.html)) checks it every two seconds. The host can switch watching off with `settings.watchers = false`.
 
 ## Security
 

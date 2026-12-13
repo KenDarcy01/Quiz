@@ -6,7 +6,7 @@ const path = require('path');
 const { chromium } = require('playwright');
 
 const root = path.join(__dirname, '..');
-const full = fs.readFileSync(path.join(root, 'icons', 'icon.svg'), 'utf8');
+const full = fs.readFileSync(path.join(root, 'play', 'icons', 'icon.svg'), 'utf8');
 // The icon without its lilac rounded square, for Android's adaptive icon foreground and the splash.
 const mark = full.replace(/<rect width="512" height="512"[^>]*\/>/, '');
 const BG = '#EEE7FF';

@@ -577,8 +577,9 @@ function settingsScreen() {
       <button class="btn secondary" type="button" data-action="toLocal">Cancel</button>
     </form>
     <p class="muted" style="font-size:14px;text-align:center">
-      <a href="${WEB_URL}privacy.html" target="_blank" rel="noopener">Privacy</a> ·
-      <a href="${WEB_URL}support.html" target="_blank" rel="noopener">Help and support</a>
+      <a href="${SITE_URL}privacy.html" target="_blank" rel="noopener">Privacy</a> ·
+      <a href="${SITE_URL}terms.html" target="_blank" rel="noopener">Terms</a> ·
+      <a href="${SITE_URL}support.html" target="_blank" rel="noopener">Help and support</a>
     </p>
   `;
 }

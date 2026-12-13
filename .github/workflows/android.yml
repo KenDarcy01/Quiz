@@ -6,7 +6,7 @@ name: Android app
 # Secrets are listed in docs/app-stores.md.
 on:
   pull_request:
-    paths: [ios/**, android/**, js/**, index.html, styles.css, questions/questions.csv, package.json, package-lock.json, capacitor.config.json, scripts/**, .github/workflows/**]
+    paths: [ios/**, android/**, play/**, package.json, package-lock.json, capacitor.config.json, scripts/**, .github/workflows/**]
   workflow_dispatch:
 
 permissions:
