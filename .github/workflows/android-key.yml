@@ -1,0 +1,50 @@
+# Makes the Android upload key without a computer, and keeps it only in this repo's secrets.
+# One-time setup, from a phone:
+#   1. GitHub → Settings → Developer settings → Fine-grained tokens → Generate: only this repository,
+#      permission "Secrets: Read and write". Save it here as the repository secret SECRETS_TOKEN.
+#   2. Actions → "Android upload key" → Run workflow.
+#   3. Delete the token afterwards (and the SECRETS_TOKEN secret).
+# The key and its random password are never printed or stored anywhere else. If it is ever lost,
+# Google Play can reset an upload key (Play Console → Test and release → App integrity), which takes a few days.
+name: Android upload key
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  make-key:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.SECRETS_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Check the token, and that there is no key yet
+        run: |
+          if [ -z "$GH_TOKEN" ]; then echo "::error::Add the SECRETS_TOKEN secret first (see the top of this file)."; exit 1; fi
+          if gh secret list --json name --jq '.[].name' | grep -qx ANDROID_KEYSTORE_BASE64; then
+            echo "::error::ANDROID_KEYSTORE_BASE64 already exists. This would replace the upload key, so it stops. Delete that secret first only if you really mean to make a new key."
+            exit 1
+          fi
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Make the key and save it as secrets
+        run: |
+          set -euo pipefail
+          umask 077
+          PASS="$(openssl rand -base64 48 | tr -dc 'A-Za-z0-9' | head -c 32)"
+          echo "::add-mask::$PASS"
+          keytool -genkeypair -keystore "$RUNNER_TEMP/upload.jks" -storetype PKCS12 -alias upload \
+            -keyalg RSA -keysize 2048 -validity 10000 -storepass "$PASS" -keypass "$PASS" \
+            -dname "CN=Family Quiz upload key" -noprompt >/dev/null
+          base64 -w0 "$RUNNER_TEMP/upload.jks" | gh secret set ANDROID_KEYSTORE_BASE64
+          printf '%s' "$PASS" | gh secret set ANDROID_KEYSTORE_PASSWORD
+          printf '%s' "$PASS" | gh secret set ANDROID_KEY_PASSWORD
+          printf 'upload' | gh secret set ANDROID_KEY_ALIAS
+          keytool -list -v -keystore "$RUNNER_TEMP/upload.jks" -storepass "$PASS" | grep -E 'SHA256:' | head -1 | sed 's/^\s*/Upload key fingerprint: /'
+          shred -u "$RUNNER_TEMP/upload.jks"
+          echo "Saved ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS and ANDROID_KEY_PASSWORD. You can now delete SECRETS_TOKEN."

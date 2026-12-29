@@ -45,7 +45,7 @@ Then run **iOS app** from the Actions tab. The build appears in App Store Connec
 
 ## One-time setup: Android
 
-1. **Make an upload key.** Any Java install can do it:
+1. **Make an upload key.** From a phone, with no computer: create a fine-grained GitHub token for this repository only with "Secrets: Read and write", save it as the repository secret `SECRETS_TOKEN`, then run **Android upload key** from the Actions tab. It makes the key with a random password and saves all four secrets in step 2 itself, so skip step 2. Delete the token afterwards. Or, on a computer with Java:
    ```bash
    keytool -genkeypair -v -keystore upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
    ```
