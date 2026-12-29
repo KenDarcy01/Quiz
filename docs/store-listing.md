@@ -7,11 +7,7 @@ listings that lean on other people's trademarks. The topics can stay inside the 
 
 ## Name (App Store 30, Play 30)
 
-"Family Quiz" on its own is almost certainly taken. Candidates, best first:
-
-1. Family Quiz Night: Trivia
-2. Family Quiz – Sticker Pop
-3. Quiz Night for Families
+**Ultimate Family Quiz** in both stores (Ken, 2026-12-29).
 
 The name under the icon stays "Family Quiz".
 
