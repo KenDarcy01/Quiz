@@ -5,7 +5,7 @@ Family Quiz ships to both stores as a [Capacitor](https://capacitorjs.com) app: 
 - App id (iOS bundle id and Android package): `app.familyquiz.quiz`. It cannot change after the first upload.
 - Publisher: Ken's personal (individual) Apple Developer and Google Play accounts.
 - Version: `version` in `package.json`. Build numbers come from the workflow run number.
-- Price: paid. On Google Play, set the app as paid before the first release, because a free app can never become paid.
+- Price: paid. On Google Play, set the app as paid before the first release, because a free app can never become paid. Paid apps need a payments profile in Play Console, and closed and open testers must buy the app (see Testing a paid app below).
 - Privacy policy: https://familyquiz.app/privacy.html
 - Support page: https://familyquiz.app/support.html
 - Terms of use: https://familyquiz.app/terms.html
@@ -64,6 +64,8 @@ Then run **iOS app** from the Actions tab. The build appears in App Store Connec
 5. **Optional, automatic uploads.** In Google Cloud, create a service account with a JSON key, invite its email in Play Console → Users and permissions with release permissions for Family Quiz, and save the JSON as the `PLAY_SERVICE_ACCOUNT_JSON` secret. From then on each run sends a draft release to internal testing.
 
 New personal Play developer accounts must run a closed test with at least 12 testers for 14 days before the app can go to production. Start that early.
+
+**Testing a paid app.** Internal testing (up to 100 testers, no review) is free for testers, so the family uses that track. In closed and open testing, testers have to buy a paid app ([Google's help page](https://support.google.com/googleplay/android-developer/answer/9845334)), so the 12 closed testers pay the store price. One way round it: use the lowest price Google allows during the 14-day closed test and raise it at launch. Ken's choice on this is still open.
 
 ## Store listing notes
 
