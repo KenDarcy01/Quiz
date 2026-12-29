@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Your account · Family Quiz</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#EEE7FF">
+  <link rel="icon" href="/play/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/play/fonts/fonts.css">
+  <link rel="stylesheet" href="/site.css">
+  <style>
+    form { display: grid; gap: 12px; width: min(100%, 360px); text-align: left; }
+    input { font: inherit; padding: 12px 14px; border: 3px solid var(--ink); border-radius: 14px; background: #fff; }
+    .note { min-height: 1.4em; }
+  </style>
+</head>
+<body>
+<main class="doc">
+  <div class="wrap">
+    <article id="box" style="text-align:center;display:grid;gap:18px;justify-items:center">
+      <h1>One moment…</h1>
+    </article>
+  </div>
+</main>
+<!-- Sign-up and password-reset emails from the app open this page. The game itself is only in the apps. -->
+<script src="/play/js/native.js"></script>
+<script src="/play/js/vendor/supabase.js"></script>
+<script src="/play/js/supabase.js"></script>
+<script>
+  const box = document.getElementById('box');
+  const backToApp = '<p class="muted">You can close this page and go back to the Family Quiz app.</p>';
+  const show = (html) => { box.innerHTML = html; };
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  const hash = new URLSearchParams(location.hash.slice(1));
+  const query = new URLSearchParams(location.search);
+  const type = hash.get('type') || query.get('type') || '';
+  const err = hash.get('error_description') || query.get('error_description');
+
+  function passwordForm() {
+    show(`<h1>Choose a new password</h1>
+      <form id="pw">
+        <label for="password">New password (at least 6 characters)</label>
+        <input id="password" name="password" type="password" minlength="6" autocomplete="new-password" required>
+        <button class="btn" type="submit">Save password</button>
+        <p class="note muted" id="note" role="status"></p>
+      </form>`);
+    document.getElementById('pw').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const note = document.getElementById('note');
+      note.textContent = 'Saving…';
+      const { error } = await sb.auth.updateUser({ password: e.target.password.value });
+      if (error) { note.textContent = error.message; return; }
+      await sb.auth.signOut();
+      show(`<h1>Password changed</h1><p>Open the Family Quiz app and sign in with your new password.</p>`);
+    });
+  }
+
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: false, detectSessionInUrl: true } });
+
+  if (err) {
+    show(`<h1>That link didn't work</h1><p>${esc(err)}</p><p class="muted">Links in our emails only work once and expire after an hour. Ask the app for a new one.</p>`);
+  } else {
+    let done = false;
+    sb.auth.onAuthStateChange((event, session) => {
+      if (done) return;
+      if (event === 'PASSWORD_RECOVERY' || (type === 'recovery' && session)) { done = true; passwordForm(); }
+      else if (session) { done = true; show(`<h1>Your email is confirmed</h1>${backToApp}<p class="muted">Sign in there with your email and password.</p>`); }
+    });
+    setTimeout(() => {
+      if (!done) show(`<h1>Family Quiz account</h1><p>This page finishes sign-up and password resets from our emails.</p>${backToApp}<p><a href="/support.html">Help and support</a></p>`);
+    }, 4000);
+  }
+</script>
+</body>
+</html>

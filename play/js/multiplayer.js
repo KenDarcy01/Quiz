@@ -1226,7 +1226,7 @@ function setMpPref(el) {
 function lobbyScreen(g) {
   const inGame = new Set(g.players.map((p) => p.profile_id));
   const mine = isFullAccount() ? [auth.profile, ...auth.kids].filter((p) => p && !inGame.has(p.id)) : [];
-  const watchUrl = g.watch_key ? `${publicPageUrl().replace(/[^/]*$/, '')}watch.html?k=${encodeURIComponent(g.watch_key)}` : '';
+  const watchUrl = g.watch_key ? `${WATCH_URL}?k=${encodeURIComponent(g.watch_key)}` : '';
   return `
     <div class="topbar"><span class="eyebrow">Lobby</span><button class="link-btn" data-action="leaveMp">Leave</button></div>
     <div class="pass" style="gap:6px">

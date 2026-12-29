@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script>
-    // The quiz itself lives at /play/. Send people there when this page was opened by:
-    // a home-screen icon added before the move (it starts here), or a sign-up / password email
-    // link that carries a login in the address.
+    // The game is only in the apps now. A home-screen icon from the old web version starts here, so
+    // send it to /play/, which says so. A sign-up or password email link that lands here (when Supabase
+    // falls back to the Site URL) goes to /account/, which finishes it.
     (function () {
       var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
       var login = /(access_token|refresh_token|error_description|type=(recovery|signup|invite|magiclink|email_change))/.test(location.hash) ||
         /[?&](code|token_hash|error)=/.test(location.search);
-      if (standalone || login) location.replace('/play/' + location.search + location.hash);
+      if (login) location.replace('/account/' + location.search + location.hash);
+      else if (standalone) location.replace('/play/');
     })();
   </script>
   <title>Family Quiz: the quiz the whole family can win</title>
@@ -40,7 +41,7 @@
       <a class="hide-sm" href="#how">How it works</a>
       <a class="hide-sm" href="#features">Features</a>
       <a class="hide-sm" href="/support.html">Help</a>
-      <a class="btn small" href="/play/">Play now</a>
+      <a class="btn small" href="#get">Get the app</a>
     </nav>
   </div>
 </header>
@@ -55,10 +56,7 @@
         </div>
         <h1>The quiz the whole family can actually win.</h1>
         <p class="lede">Every player gets questions picked for their own age, from 6 to grown-up. So the 10-year-old can beat Dad fair and square, and nobody sits there stuck.</p>
-        <div class="cta-row">
-          <a class="btn" href="/play/">Play in your browser</a>
-        </div>
-        <div class="stores" aria-label="App stores">
+        <div class="stores" id="get" aria-label="App stores">
           <a class="store" aria-disabled="true" role="link" tabindex="-1">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 1.5c.1 1.2-.36 2.38-1.06 3.23-.75.88-1.94 1.56-3.1 1.47-.14-1.17.42-2.39 1.08-3.15.75-.86 2.04-1.5 3.08-1.55zM20.6 17.3c-.55 1.25-.82 1.8-1.53 2.9-.99 1.53-2.39 3.43-4.12 3.45-1.54.01-1.93-1-4.02-.99-2.08.01-2.52 1.01-4.06.99-1.73-.02-3.05-1.74-4.04-3.27-2.77-4.27-3.06-9.29-1.35-11.95 1.21-1.9 3.13-3 4.93-3 1.84 0 2.99 1 4.51 1 1.47 0 2.37-1 4.5-1 1.6 0 3.3.87 4.51 2.38-3.97 2.17-3.32 7.83.67 9.49z"/></svg>
             <span><small>Download on the</small><strong>App Store <span class="soon">Soon</span></strong></span>
@@ -68,7 +66,7 @@
             <span><small>Get it on</small><strong>Google Play <span class="soon">Soon</span></strong></span>
           </a>
         </div>
-        <p class="small-print muted">The iPhone and Android apps are on their way. Until then the full quiz runs in your phone's browser.</p>
+        <p class="small-print muted">Coming soon for iPhone, iPad and Android.</p>
       </div>
       <div class="hero-phones" aria-hidden="true">
         <div class="phone"><img src="/img/screen-question.jpg" alt="" width="390" height="844"></div>
@@ -151,8 +149,8 @@
         <details><summary>What ages is it for?</summary><p>Anyone from about 6 years old up. Each player picks an age band (6-7, 8-9 and so on up to adult) and gets questions written for that age.</p></details>
         <details><summary>Do we need an account?</summary><p>No. "One phone" plays a full quiz with no sign-in at all. To run a game on everyone's phones, the person setting it up makes a free account; everyone else just joins with the code.</p></details>
         <details><summary>Is there someone who has to read out the questions?</summary><p>No. Everyone plays, including whoever set up the game. Nobody has to sit out as the quiz master.</p></details>
-        <details><summary>When are the apps coming?</summary><p>The iPhone and Android apps are being prepared for the App Store and Google Play now. You can play the full quiz in your browser today at <a href="/play/">familyquiz.app/play</a>, and add it to your home screen.</p></details>
-        <details><summary>I've got a game code. Where do I type it?</summary><p>Open the quiz and tap <strong>Join a game</strong>, then type the code.</p></details>
+        <details><summary>When are the apps coming?</summary><p>The iPhone and Android apps are being prepared for the App Store and Google Play now. We'll put the download buttons on this page as soon as they're live.</p></details>
+        <details><summary>I've got a game code. Where do I type it?</summary><p>Open the Family Quiz app and tap <strong>Join a game</strong>, then type the code.</p></details>
       </div>
     </div>
   </section>
@@ -160,8 +158,8 @@
   <section class="final">
     <div class="wrap">
       <h2>Quiz night starts here.</h2>
-      <p class="muted">Play in your browser right now. No download, no sign-in.</p>
-      <a class="btn" href="/play/">Start a quiz</a>
+      <p class="muted">Coming soon to the App Store and Google Play. No ads, no tracking, no sign-in needed to play.</p>
+      <a class="btn" href="#get">Get the app</a>
     </div>
   </section>
 </main>
@@ -169,7 +167,6 @@
 <footer class="site-foot">
   <div class="wrap">
     <nav aria-label="Footer">
-      <a href="/play/">Play</a>
       <a href="/support.html">Help and support</a>
       <a href="/privacy.html">Privacy policy</a>
       <a href="/terms.html">Terms of use</a>

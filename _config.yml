@@ -1,0 +1,26 @@
+# GitHub Pages builds the site with Jekyll only so it can leave things out. No page uses Jekyll
+# templates; every file that is published is copied as it is.
+# The game is native only (Ken, 2026-12-29): its page and scripts stay in the repo for the iOS and
+# Android builds but are not published. /play/ keeps the browser watch page and what it needs.
+exclude:
+  - play/app.html
+  - play/manifest.webmanifest
+  - play/questions
+  - play/js/app.js
+  - play/js/account.js
+  - play/js/multiplayer.js
+  - play/js/questions.js
+  - play/js/csv.js
+  - android
+  - ios
+  - www
+  - assets
+  - scripts
+  - supabase
+  - questions
+  - docs
+  - README.md
+  - package.json
+  - package-lock.json
+  - capacitor.config.json
+  - node_modules

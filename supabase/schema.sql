@@ -1724,3 +1724,34 @@ revoke execute on function public.lightning_round_state(uuid), public.start_ligh
   from public, anon;
 grant execute on function public.lightning_answer(uuid, uuid, int, text), public.lightning_timeout(uuid, int),
   public.stop_lightning(uuid) to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Clean-up: guests nobody has used for 12 months (Ken, 2026-12-29; promised in privacy.html)
+-- ---------------------------------------------------------------------------
+-- A guest is an anonymous sign-in. Deleting it cascades to its profiles, the games it hosted,
+-- its device links and join requests. Signed-in accounts are never touched here.
+create extension if not exists pg_cron;
+
+create or replace function public.delete_stale_guests() returns int
+language plpgsql security definer set search_path = public, auth as $$
+declare
+  cutoff timestamptz := now() - interval '12 months';
+  n int;
+begin
+  delete from auth.users u
+  where u.is_anonymous
+    and u.created_at < cutoff
+    and coalesce(u.last_sign_in_at, u.created_at) < cutoff
+    and not exists (select 1 from auth.sessions s
+                    where s.user_id = u.id and coalesce(s.refreshed_at, s.updated_at, s.created_at) >= cutoff)
+    and not exists (select 1 from public.games g
+                    where g.host_id = u.id and coalesce(g.finished_at, g.started_at, g.created_at) >= cutoff)
+    and not exists (select 1 from public.game_players gp join public.profiles p on p.id = gp.profile_id
+                    where p.owner_id = u.id and gp.joined_at >= cutoff)
+    and not exists (select 1 from public.device_requests d where d.user_id = u.id and d.created_at >= cutoff);
+  get diagnostics n = row_count;
+  return n;
+end $$;
+revoke all on function public.delete_stale_guests() from public, anon, authenticated;
+
+select cron.schedule('delete-stale-guests', '17 3 * * *', 'select public.delete_stale_guests()');

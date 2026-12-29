@@ -3,32 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Family Quiz</title>
-  <meta name="description" content="A pass-the-phone family quiz with questions for every age.">
+  <title>Family Quiz is now an app</title>
+  <meta name="robots" content="noindex">
   <meta name="theme-color" content="#EEE7FF">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Family Quiz">
-  <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="/play/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/play/fonts/fonts.css">
+  <link rel="stylesheet" href="/site.css">
+  <script>
+    // Clear the offline copy of the old web game, if this browser still has one.
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then((regs) => regs.forEach((r) => r.unregister())).catch(() => {});
+    }
+    if (window.caches) caches.keys().then((keys) => keys.filter((k) => k.startsWith('fq-')).forEach((k) => caches.delete(k))).catch(() => {});
+  </script>
 </head>
 <body>
-  <main id="app" aria-live="polite"></main>
-  <script src="js/native.js"></script>
-  <script src="js/csv.js"></script>
-  <script src="js/questions.js"></script>
-  <script src="js/vendor/supabase.js"></script>
-  <script src="js/supabase.js"></script>
-  <script src="js/account.js"></script>
-  <script src="js/multiplayer.js"></script>
-  <script src="js/app.js"></script>
-  <script>
-    // The app stores ship their own copy of the files, so only the website uses the offline cache.
-    if ('serviceWorker' in navigator && !NATIVE) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
-    }
-  </script>
+<main class="doc">
+  <div class="wrap">
+    <article style="text-align:center;display:grid;gap:18px;justify-items:center">
+      <div class="logo" role="img" aria-label="Family Quiz!">
+        <div class="letters" aria-hidden="true"><span>F</span><span>A</span><span>M</span><span>I</span><span>L</span><span>Y</span></div>
+        <div class="letters" aria-hidden="true"><span>Q</span><span>U</span><span>I</span><span>Z</span><span>!</span></div>
+      </div>
+      <h1>Family Quiz is now an app</h1>
+      <p class="muted">The quiz has moved out of the browser and into the Family Quiz app for iPhone and Android, coming soon to the App Store and Google Play. If you added it to your home screen, you can remove that icon.</p>
+      <p class="muted">Following a game on a laptop or TV? Watch links still open in any browser.</p>
+      <div class="cta-row" style="justify-content:center">
+        <a class="btn" href="/">Find out more</a>
+        <a class="btn white" href="/support.html">Help</a>
+      </div>
+    </article>
+  </div>
+</main>
 </body>
 </html>

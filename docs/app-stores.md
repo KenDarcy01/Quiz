@@ -1,6 +1,6 @@
 # Publishing to the App Store and Google Play
 
-Family Quiz ships to both stores as a [Capacitor](https://capacitorjs.com) app: the app in `play/`, copied into a native shell, plus a few phone features (haptics when an answer is marked, the native share sheet for watch links, the screen kept awake during a game, Android back button). Both apps are built in the cloud by GitHub Actions, so no Mac is needed. The website itself still has no build step; GitHub Pages serves the repo root as before: the landing page at familyquiz.app and the quiz at familyquiz.app/play/.
+Family Quiz ships to both stores as a [Capacitor](https://capacitorjs.com) app: the app in `play/`, copied into a native shell, plus a few phone features (haptics when an answer is marked, the native share sheet for watch links, the screen kept awake during a game, Android back button). Both apps are built in the cloud by GitHub Actions, so no Mac is needed. The game is native only (Ken, 2026-12-29): the website has the landing page, the policy pages, `/account/` for email links and the watch page at `/play/watch.html`, and `_config.yml` keeps the game's own files off it. The app's page is `play/app.html`, copied into the apps as `index.html`.
 
 - App id (iOS bundle id and Android package): `app.familyquiz.quiz`. It cannot change after the first upload.
 - Publisher: Ken's personal (individual) Apple Developer and Google Play accounts.
@@ -11,6 +11,8 @@ Family Quiz ships to both stores as a [Capacitor](https://capacitorjs.com) app: 
 - Terms of use: https://familyquiz.app/terms.html
 - Account deletion page (Google Play asks for this URL in Data safety): https://familyquiz.app/delete-account.html
 - Marketing URL: https://familyquiz.app
+
+Store listing copy, screenshots and form answers: [store-listing.md](store-listing.md).
 
 ## Day to day
 

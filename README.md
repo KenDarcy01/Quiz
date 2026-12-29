@@ -1,8 +1,8 @@
 # Family Quiz
 
-A pass-the-phone family quiz, built as a Progressive Web App (PWA). Each player gets questions graded for their own age (6 to adult), everyone answers question 1, then question 2, and so on, and a leaderboard closes each round.
+A pass-the-phone family quiz for iPhone, iPad and Android (Capacitor apps, see [docs/app-stores.md](docs/app-stores.md)). Since 29 December 2026 the game is native only; the website is the landing page, the store pages, the email-link page and the browser watch page. Each player gets questions graded for their own age (6 to adult), everyone answers question 1, then question 2, and so on, and a leaderboard closes each round.
 
-It is plain HTML, CSS and JavaScript with no build step. Questions come from the Supabase database (see [`supabase/`](supabase/README.md)) plus a Google Sheet, with a bundled copy for offline play.
+The game is plain HTML, CSS and JavaScript in `play/`, with no build step beyond copying it into the apps. Questions come from the Supabase database (see [`supabase/`](supabase/README.md)) plus a Google Sheet, with a bundled copy for offline play.
 
 ## Run it locally
 
@@ -10,15 +10,15 @@ It is plain HTML, CSS and JavaScript with no build step. Questions come from the
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000 for the website and http://localhost:8000/play/ for the quiz. A service worker needs `localhost` or HTTPS, so opening `index.html` straight from the file system won't work.
+Then open http://localhost:8000 for the website and http://localhost:8000/play/app.html for the game (in a browser it runs as it does in the app, minus the phone features).
 
 ## Put it online with GitHub Pages
 
 1. In the repository, go to **Settings → Pages**.
 2. Under **Build and deployment**, choose **Deploy from a branch**, pick `main` and `/ (root)`, and save.
-3. After a minute the site is live at `https://familyquiz.app` (landing page and policy pages) with the quiz at `https://familyquiz.app/play/` (the custom domain is set in **Settings → Pages** and in the `CNAME` file; name.com DNS has the four GitHub Pages A records plus a `www` CNAME to `kendarcy01.github.io`). The old `https://kendarcy01.github.io/Quiz/` address redirects there.
-4. Supabase **Authentication → URL Configuration** has `https://familyquiz.app` as the Site URL, and `https://familyquiz.app/play/` should be in the Redirect URLs so sign-up and password-reset emails open the quiz. If an email link lands on the landing page instead, the landing page forwards the login to `/play/`.
-5. On a phone, open `https://familyquiz.app/play/` and choose **Add to Home Screen** (Safari: Share menu; Chrome: ⋮ menu). It then opens full screen like an app and works offline.
+3. After a minute the site is live at `https://familyquiz.app` (the custom domain is set in **Settings → Pages** and in the `CNAME` file; name.com DNS has the four GitHub Pages A records plus a `www` CNAME to `kendarcy01.github.io`). The old `https://kendarcy01.github.io/Quiz/` address redirects there.
+4. Pages builds with Jekyll only so that `_config.yml` can leave the game out: `play/app.html` and the game's scripts and questions are not published. Every published file is copied unchanged. `/play/` itself says the game is now an app, and `/play/sw.js` removes the old offline copy from browsers and home-screen icons.
+5. Supabase **Authentication → URL Configuration** has `https://familyquiz.app` as the Site URL. Sign-up and password-reset emails ask for `https://familyquiz.app/account/` (add it to the Redirect URLs); if Supabase falls back to the Site URL, the landing page forwards the login to `/account/`, which confirms the email or sets the new password.
 
 ## Questions
 
@@ -41,7 +41,7 @@ Both use the same columns:
 
 Pick a topic (or mixed) and a difficulty, then each player is dealt questions that suit their age, easiest first. The app remembers which questions each player has had, so they don't repeat until the pool runs out (Settings has a button to start fresh).
 
-- **2 points** for answering out loud straight away. The quiz master taps **Show answer**, then **Right** or **Wrong**.
+- **2 points** for answering out loud straight away. The family agrees whether it was right.
 - **1 point** if the player taps **Show choices** and picks the right one.
 
 ## Files
@@ -54,7 +54,10 @@ The website and the app are separate: the repo root is the website, and `play/` 
 | `privacy.html`, `terms.html`, `support.html`, `delete-account.html` | Pages the App Store and Google Play link to |
 | `404.html`, `robots.txt`, `sitemap.xml` | Not-found page and search engine files |
 | `sw.js`, `watch.html` (root) | Leftovers from before the move: `sw.js` retires the old offline cache, `watch.html` forwards old watch links |
-| `play/index.html` | App page |
+| `play/app.html` | The game's page (becomes `index.html` inside the apps; not published) |
+| `play/index.html` | Public page at /play/ saying the game is now an app |
+| `account/index.html` | Finishes sign-up and password-reset email links |
+| `_config.yml` | What GitHub Pages leaves out |
 | `play/styles.css` | Sticker Pop theme |
 | `play/fonts/` | Lilita One and Rubik, served from the site (no Google Fonts) |
 | `play/js/app.js` | Screens and game flow |
@@ -63,10 +66,10 @@ The website and the app are separate: the repo root is the website, and `play/` 
 | `play/js/multiplayer.js` | Hosting and joining games on everyone's phones |
 | `play/watch.html` | Follow a game live in any browser, no app or account |
 | `play/js/account.js` | Sign-in, profiles, kids' profiles and account deletion (Supabase Auth) |
-| `play/js/native.js` | Phone features in the iOS and Android apps; `WEB_URL` and `SITE_URL` |
+| `play/js/native.js` | Phone features in the iOS and Android apps; `SITE_URL`, `AUTH_REDIRECT_URL`, `WATCH_URL` |
 | `play/js/vendor/supabase.js` | Supabase client library 2.45.4, kept in the repo so it works offline |
 | `play/js/csv.js` | CSV parser |
-| `play/sw.js` | Offline caching for `/play/` |
+| `play/sw.js` | Removes the old web game's offline copy |
 | `play/manifest.webmanifest`, `play/icons/` | Install as an app |
 | `play/questions/questions.csv` | Bundled copy of the questions (built by `questions/build.py`) |
 | `play/media/` | Flag pictures |
