@@ -1,6 +1,6 @@
 # Publishing to the App Store and Google Play
 
-Family Quiz ships to both stores as a [Capacitor](https://capacitorjs.com) app: the app in `play/`, copied into a native shell, plus a few phone features (haptics when the quiz master marks an answer, the native share sheet for watch links, the screen kept awake during a game, Android back button). Both apps are built in the cloud by GitHub Actions, so no Mac is needed. The website itself still has no build step; GitHub Pages serves the repo root as before: the landing page at familyquiz.app and the quiz at familyquiz.app/play/.
+Family Quiz ships to both stores as a [Capacitor](https://capacitorjs.com) app: the app in `play/`, copied into a native shell, plus a few phone features (haptics when an answer is marked, the native share sheet for watch links, the screen kept awake during a game, Android back button). Both apps are built in the cloud by GitHub Actions, so no Mac is needed. The website itself still has no build step; GitHub Pages serves the repo root as before: the landing page at familyquiz.app and the quiz at familyquiz.app/play/.
 
 - App id (iOS bundle id and Android package): `app.familyquiz.quiz`. It cannot change after the first upload.
 - Publisher: Ken's personal (individual) Apple Developer and Google Play accounts.

@@ -71,8 +71,9 @@ function difficultyFor(p) {
   return DIFFICULTIES.find((d) => d.id === p.difficulty) || DIFFICULTIES[0];
 }
 
+// The store apps start with the built-in questions only; the website also mixes in our family sheet.
 function sheetUrl() {
-  return state.settings.sheetUrl || DEFAULT_SHEET_URL;
+  return state.settings.sheetUrl || (NATIVE ? '' : DEFAULT_SHEET_URL);
 }
 
 function badge(pi, extra = '') {
@@ -569,8 +570,8 @@ function settingsScreen() {
       </div>
       <div class="stack" style="gap:6px">
         <label for="sheetUrl">Google Sheet link</label>
-        <input id="sheetUrl" name="sheetUrl" type="url" inputmode="url" placeholder="Using the family sheet" value="${esc(s.sheetUrl)}">
-        <p class="muted" style="font-size:14px">Leave empty to use the family question sheet.</p>
+        <input id="sheetUrl" name="sheetUrl" type="url" inputmode="url" placeholder="${NATIVE ? 'Optional: your own question sheet' : 'Using the family sheet'}" value="${esc(s.sheetUrl)}">
+        <p class="muted" style="font-size:14px">${NATIVE ? 'Add your own questions from a Google Sheet shared as "Anyone with the link: Viewer". Leave empty to play the built-in questions.' : 'Leave empty to use the family question sheet.'}</p>
       </div>
       <button class="btn" type="submit">Save</button>
       <button class="btn secondary" type="button" data-action="forget">Forget questions already asked</button>
